@@ -34,8 +34,11 @@ def display_users():
     with sqlite3.connect(DB_NAME) as conn:
         cursor = conn.cursor()
         cursor.execute('SELECT username, email FROM users')
-        for user in cursor.fetchall():
+        users = cursor.fetchall()
+        for user in users:
             print(f"Nama Pengguna: {user[0]}, Email: {user[1]}")
+        
+        return users
 
 
 def user_choice():

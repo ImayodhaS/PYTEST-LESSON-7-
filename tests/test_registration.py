@@ -44,3 +44,28 @@ Menguji autentikasi pengguna yang tidak ada.
 Menguji autentikasi dengan kata sandi yang salah.
 Menguji tampilan yang benar dari daftar pengguna.
 """
+
+def test_add_existing_user():
+    add_user('test', 'test@gmail.com', 'pass1')
+    result = add_user('test', 'test@gmail.com', 'pass1')
+    assert result is False, "test berhasil"
+
+def test_authenticate_user():
+    add_user('testuser1','tst@gmail.com' ,'pass2')
+    test = authenticate_user('testuser1', 'pass2')
+    print(test)
+    assert  test is True, 'test berhasil'
+
+def test_authenticate1_user():
+    test = authenticate_user('testuser2', 'pass2')
+    assert  test is False, 'test berhasil'
+
+def test_password_benar_tidak():
+    add_user('test123', 'tstqwe@gmail.com', 'benar')
+    assert authenticate_user('test123', 'salah') is False, 'test berhasil'
+
+def test_display_users(setup_database, connection):
+
+    result = display_users()
+
+    assert result == [('testuser', 'testuser@example.com')]
