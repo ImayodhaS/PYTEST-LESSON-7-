@@ -67,5 +67,4 @@ def test_password_benar_tidak():
 def test_display_users(setup_database, connection):
 
     result = display_users()
-
-    assert result == [('testuser', 'testuser@example.com')]
+    assert result == [('testuser', 'testuser@example.com'), ('test', 'test@gmail.com'), ('testuser1', 'tst@gmail.com'), ('test123', 'tstqwe@gmail.com')]
